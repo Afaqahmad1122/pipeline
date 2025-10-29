@@ -1,0 +1,35 @@
+name: CI Pipeline
+
+# Kb trigger karna hai
+on:
+  push:
+    branches: [main, master] # main ya master branch pe push hoga to run karega
+  pull_request:
+    branches: [main, master] # PR create hoga to run karega
+
+jobs:
+  test:
+    runs-on: ubuntu-latest # Ubuntu runner use karenge
+
+    steps:
+      # Code checkout karna
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Node.js setup karna
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18" # Node.js version specify karo
+
+      # Dependencies install karna (agar package.json mein hain)
+      - name: Install dependencies
+        run: npm install
+
+      # Tests run karna
+      - name: Run tests
+        run: npm test # yeh tumhare test.js ko run karega
+
+      # Main script run karna (optional)
+      - name: Run main script
+        run: npm run run # yeh index.js ko run karega
